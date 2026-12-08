@@ -1,0 +1,13 @@
+cloud:
+  gateway:
+    server:
+      webflux:
+        routes:
+          - id: user-service-route
+            uri: lb://user-service
+            predicates:
+              - Path=/api/users/**
+          - id: email-service-route
+            uri: lb://email-service
+            predicates:
+              - Path=/api/emails/**
