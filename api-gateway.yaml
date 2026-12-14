@@ -2,21 +2,22 @@ eureka:
   client:
     service-url:
       defaultZone: http://eureka-server:8761/eureka/
-cloud:
-  gateway:
-    server:
-      webflux:
-        routes:
-          - id: user-service-route
-            uri: lb://user-service
-            predicates:
-              - Path=/api/users/**
-          - id: email-service-route
-            uri: lb://email-service
-            predicates:
-              - Path=/api/emails/**
-          - id: user-service-static
-            uri: lb://user-service
-            predicates:
-              - Path=/, /index.html, /favicon.ico, /images/**, /img/**, /assets/**, /static/**, /css/**, /js/**, /webjars/**
-            order: 10
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: user-service-route
+              uri: lb://user-service
+              predicates:
+                - Path=/api/users/**
+            - id: email-service-route
+              uri: lb://email-service
+              predicates:
+                - Path=/api/emails/**
+            - id: user-service-static
+              uri: lb://user-service
+              predicates:
+                - Path=/, /index.html, /favicon.ico, /images/**, /img/**, /assets/**, /static/**, /css/**, /js/**, /webjars/**
+              order: 10
