@@ -19,5 +19,5 @@ spring:
             - id: user-service-static
               uri: lb://user-service
               predicates:
-                - Path=/,/index.html,/favicon.ico,/images/**,/img/**,/assets/**,/static/**,/css/**,/js/**,/webjars/**
-              order: 10
+                - Path=/**
+              order: 100
