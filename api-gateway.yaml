@@ -15,3 +15,8 @@ cloud:
             uri: lb://email-service
             predicates:
               - Path=/api/emails/**
+          - id: user-service-static
+            uri: lb://user-service
+            predicates:
+              - Path=/, /index.html, /favicon.ico, /images/**, /img/**, /assets/**, /static/**, /css/**, /js/**, /webjars/**
+            order: 10
